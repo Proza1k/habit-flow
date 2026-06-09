@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - HabitFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Настройка</p>
+        <h1>{{ title }}</h1>
+        <p>Сформулируйте привычку так, чтобы ее было легко выполнять и измерять каждый день.</p>
+    </div>
+</section>
+
+<form class="form-panel" method="post" action="{{ action }}">
+    <label>
+        Название привычки
+        <input name="title" type="text" maxlength="120" required value="{{ habit.title if habit else '' }}" placeholder="Например: Читать 20 минут">
+    </label>
+
+    <label>
+        Описание
+        <textarea name="description" rows="4" placeholder="Коротко опишите, зачем эта привычка нужна">{{ habit.description if habit else '' }}</textarea>
+    </label>
+
+    <div class="form-grid">
+        <label>
+            Категория
+            <select name="category">
+                {% set current_category = habit.category if habit else 'Учеба' %}
+                {% for category in ['Учеба', 'Здоровье', 'Развитие', 'Работа', 'Личное'] %}
+                    <option value="{{ category }}" {% if current_category == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Периодичность
+            <select name="frequency">
+                {% set current_frequency = habit.frequency if habit else 'daily' %}
+                <option value="daily" {% if current_frequency == 'daily' %}selected{% endif %}>Ежедневно</option>
+                <option value="weekdays" {% if current_frequency == 'weekdays' %}selected{% endif %}>По будням</option>
+                <option value="weekly" {% if current_frequency == 'weekly' %}selected{% endif %}>Еженедельно</option>
+            </select>
+        </label>
+
+        <label>
+            Цель, дней
+            <input name="target_days" type="number" min="1" max="365" value="{{ habit.target_days if habit else 30 }}">
+        </label>
+
+        <label>
+            Цвет
+            <input name="accent_color" type="color" value="{{ habit.accent_color if habit else '#2f80ed' }}">
+        </label>
+    </div>
+
+    <div class="actions">
+        <button class="button button--primary" type="submit">Сохранить</button>
+        <a class="button button--ghost" href="/habits/">Отмена</a>
+    </div>
+</form>
+{% endblock %}

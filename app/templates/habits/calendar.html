@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Календарь - HabitFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Календарный прогресс</p>
+        <h1>Последние 35 дней</h1>
+        <p>Наглядная карта регулярности: чем насыщеннее ячейка, тем больше привычек выполнено в этот день.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="calendar-grid">
+        {% for day in days %}
+            <div class="calendar-cell intensity-{{ (day.intensity // 25) | int }}" title="{{ day.label }}: {{ day.completed_count }}/{{ day.total_count }}">
+                <span>{{ day.label }}</span>
+                <strong>{{ day.completed_count }}</strong>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Привычки в календаре</h2>
+    <div class="habit-strip">
+        {% for habit in habits %}
+            <a class="habit-card" href="/habits/{{ habit.id }}" style="--accent: {{ habit.accent_color }}">
+                <span class="habit-card__category">{{ habit.category }}</span>
+                <strong>{{ habit.title }}</strong>
+                <span>{{ habit.completions | length }} отметок</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

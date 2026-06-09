@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Привычки - HabitFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Рабочая зона</p>
+        <h1>Привычки</h1>
+        <p>Создавайте привычки, отмечайте выполнение и следите за прогрессом без лишней сложности.</p>
+    </div>
+    <a class="button button--primary" href="/habits/new">Новая привычка</a>
+</section>
+
+<section class="metrics-grid">
+    <div class="metric-card"><span>Активные привычки</span><strong>{{ summary.habits_count }}</strong></div>
+    <div class="metric-card"><span>Выполнено сегодня</span><strong>{{ summary.completed_today }}</strong></div>
+    <div class="metric-card"><span>Средний прогресс</span><strong>{{ summary.average_rate }}%</strong></div>
+    <div class="metric-card"><span>Лучший streak</span><strong>{{ summary.best_streak }}</strong></div>
+</section>
+
+<section class="cards-grid">
+    {% for habit in habits %}
+        {% set metrics = metrics_by_id[habit.id] %}
+        <article class="habit-tile" style="--accent: {{ habit.accent_color }}">
+            <div class="tile-top">
+                <span class="pill">{{ habit.category }}</span>
+                <span class="dot"></span>
+            </div>
+            <h2>{{ habit.title }}</h2>
+            <p>{{ habit.description or "Описание пока не добавлено." }}</p>
+            <div class="progress"><i style="width: {{ metrics.completion_rate }}%"></i></div>
+            <div class="tile-metrics">
+                <span><strong>{{ metrics.current_streak }}</strong> streak</span>
+                <span><strong>{{ metrics.completion_rate }}%</strong> прогресс</span>
+            </div>
+            <div class="tile-actions">
+                {% if metrics.completed_today %}
+                    <form method="post" action="/habits/{{ habit.id }}/uncomplete">
+                        <button class="button button--soft" type="submit">Отменить отметку</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="/habits/{{ habit.id }}/complete">
+                        <button class="button button--primary" type="submit">Выполнено сегодня</button>
+                    </form>
+                {% endif %}
+                <a class="button button--ghost" href="/habits/{{ habit.id }}">Подробнее</a>
+            </div>
+        </article>
+    {% else %}
+        <div class="panel empty-state">Список пуст. Самое время добавить первую привычку.</div>
+    {% endfor %}
+</section>
+{% endblock %}

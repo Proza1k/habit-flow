@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ habit.title }} - HabitFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">{{ habit.category }}</p>
+        <h1>{{ habit.title }}</h1>
+        <p>{{ habit.description or "Описание привычки пока не заполнено." }}</p>
+    </div>
+    <div class="actions">
+        <a class="button button--ghost" href="/habits/{{ habit.id }}/edit">Редактировать</a>
+        <form method="post" action="/habits/{{ habit.id }}/delete">
+            <button class="button button--danger" type="submit">Удалить</button>
+        </form>
+    </div>
+</section>
+
+<section class="metrics-grid">
+    <div class="metric-card"><span>Текущий streak</span><strong>{{ metrics.current_streak }}</strong></div>
+    <div class="metric-card"><span>Лучший streak</span><strong>{{ metrics.best_streak }}</strong></div>
+    <div class="metric-card"><span>Выполнено дней</span><strong>{{ metrics.completed_days }}</strong></div>
+    <div class="metric-card"><span>Прогресс</span><strong>{{ metrics.completion_rate }}%</strong></div>
+</section>
+
+<section class="section-grid">
+    <article class="panel panel--wide">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">История</p>
+                <h2>Последние отметки</h2>
+            </div>
+            {% if metrics.completed_today %}
+                <form method="post" action="/habits/{{ habit.id }}/uncomplete">
+                    <button class="button button--soft" type="submit">Отменить сегодня</button>
+                </form>
+            {% else %}
+                <form method="post" action="/habits/{{ habit.id }}/complete">
+                    <button class="button button--primary" type="submit">Выполнено сегодня</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <div class="progress progress--large"><i style="width: {{ metrics.completion_rate }}%"></i></div>
+        <div class="date-cloud">
+            {% for completion in habit.completions[-14:] %}
+                <span>{{ completion.completion_date.strftime('%d.%m.%Y') }}</span>
+            {% else %}
+                <span>Пока нет отметок выполнения.</span>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <p class="eyebrow">Цель</p>
+        <h2>{{ habit.target_days }} дней</h2>
+        <p>Периодичность: {{ "ежедневно" if habit.frequency == "daily" else habit.frequency }}.</p>
+        <p>Создана: {{ habit.created_at.strftime('%d.%m.%Y') }}.</p>
+    </article>
+</section>
+{% endblock %}

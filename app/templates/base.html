@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}HabitFlow{% endblock %}</title>
+    <link href="{{ url_for('static', path='/css/styles.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="shell topbar__inner">
+            <a class="brand" href="/">
+                <span class="brand__mark">HF</span>
+                <span>
+                    <strong>HabitFlow</strong>
+                    <small>осознанные привычки</small>
+                </span>
+            </a>
+            <div class="navlinks">
+                <a href="/">Обзор</a>
+                <a href="/habits/">Привычки</a>
+                <a href="/habits/calendar">Календарь</a>
+                <a href="/habits/statistics">Статистика</a>
+                <a href="/docs">OpenAPI</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="shell page">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

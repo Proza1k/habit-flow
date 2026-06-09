@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика - HabitFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Аналитика</p>
+        <h1>Статистика привычек</h1>
+        <p>Сводка показывает, насколько стабильно выполняются привычки и где есть пространство для улучшения.</p>
+    </div>
+</section>
+
+<section class="metrics-grid">
+    <div class="metric-card"><span>Привычек</span><strong>{{ summary.habits_count }}</strong></div>
+    <div class="metric-card"><span>Сегодня выполнено</span><strong>{{ summary.completed_today }}</strong></div>
+    <div class="metric-card"><span>Средний процент</span><strong>{{ summary.average_rate }}%</strong></div>
+    <div class="metric-card"><span>Лучший streak</span><strong>{{ summary.best_streak }}</strong></div>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Привычка</th>
+                    <th>Категория</th>
+                    <th>Выполнено</th>
+                    <th>Пропущено</th>
+                    <th>Streak</th>
+                    <th>Прогресс</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for habit in habits %}
+                    {% set metrics = metrics_by_id[habit.id] %}
+                    <tr>
+                        <td><a class="text-link" href="/habits/{{ habit.id }}">{{ habit.title }}</a></td>
+                        <td>{{ habit.category }}</td>
+                        <td>{{ metrics.completed_days }}</td>
+                        <td>{{ metrics.missed_days }}</td>
+                        <td>{{ metrics.current_streak }}</td>
+                        <td>
+                            <div class="progress"><i style="width: {{ metrics.completion_rate }}%"></i></div>
+                            <small>{{ metrics.completion_rate }}%</small>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
