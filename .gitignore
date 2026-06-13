@@ -98,3 +98,4 @@ outputs/
 !docs/**/*.png
 !docs/**/*.svg
 !docs/**/*.pdf
+!docs/**/*.mp4
